@@ -1,3 +1,4 @@
+import TopAddressBar from "@/components/top-address-bar";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import ScrollAnimator from "@/components/scroll-animator";
@@ -18,6 +19,7 @@ export default function SiteLayout({
 					__html: JSON.stringify(generateRestaurantStructuredData()),
 				}}
 			/>
+			<TopAddressBar />
 			<Navbar />
 			<main>{children}</main>
 			<Footer />
