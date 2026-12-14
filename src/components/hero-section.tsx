@@ -19,7 +19,7 @@ export default function HeroSection() {
 			<div className="relative z-10 flex h-full items-center justify-center pb-10">
 				<div className="mx-auto max-w-6xl px-4 text-center">
 					{/* Masked Curtain Reveal Heading */}
-					<h1 className="mb-5 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif text-white leading-[1.06] tracking-tight">
+					<h1 className="mb-5 text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-serif text-white leading-[1.06] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
 						<span className="block overflow-hidden py-1">
 							<span className="block animate-hero-reveal">The Yard</span>
 						</span>
@@ -41,7 +41,7 @@ export default function HeroSection() {
 					</div>
 
 					{/* Soft Atmospheric Reveal Subtitle */}
-					<p className="mb-6 text-3xl sm:text-4xl font-parisienne text-white/95 animate-hero-soft-reveal [animation-delay:340ms]">
+					<p className="mb-6 text-3xl sm:text-4xl font-parisienne text-white/95 drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)] animate-hero-soft-reveal [animation-delay:340ms]">
 						A Taste of Tradition
 					</p>
 

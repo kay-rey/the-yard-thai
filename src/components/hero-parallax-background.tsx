@@ -58,9 +58,9 @@ export default function HeroParallaxBackground() {
 				</div>
 			</div>
 
-			{/* Warm amber vignette + contrast gradient */}
-			<div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/75" />
-			<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(241,162,68,0.16)_0%,rgba(0,0,0,0.45)_75%)]" />
+			{/* Light contrast gradient + subtle warm golden sheen */}
+			<div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/20 to-black/40" />
+			<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(241,162,68,0.12)_0%,transparent_70%)]" />
 		</div>
 	);
 }
