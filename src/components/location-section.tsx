@@ -29,6 +29,10 @@ export default function LocationSection() {
 					<h2 className="text-4xl md:text-5xl text-accent mb-3 text-balance">
 						Visit Us in Agoura Hills
 					</h2>
+					<div
+						aria-hidden="true"
+						className="mx-auto mb-4 h-0.5 w-16 rounded-full bg-gradient-to-r from-primary/30 via-primary to-primary/30"
+					/>
 					<p className="text-lg text-muted-foreground text-balance">
 						Stop by for lunch or dinner, enjoy our outdoor patio, or order ahead
 						for quick pickup

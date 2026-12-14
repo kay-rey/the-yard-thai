@@ -10,10 +10,14 @@ export default function CateringSection() {
 		<section className="pt-4 pb-12 px-4 md:pt-8 md:pb-16 md:px-6 lg:px-8 bg-gradient-to-b from-muted/50 to-background">
 			<div className="mx-auto max-w-6xl">
 				{/* Header */}
-				<div className="text-center mb-4 md:mb-6">
-					<h2 className="text-4xl md:text-5xl lg:text-6xl text-accent mb-4 text-balance">
+				<div className="text-center mb-6 md:mb-8">
+					<h2 className="text-4xl md:text-5xl lg:text-6xl text-accent mb-3 text-balance">
 						Catering &amp; Special Events
 					</h2>
+					<div
+						aria-hidden="true"
+						className="mx-auto mb-4 h-0.5 w-16 rounded-full bg-gradient-to-r from-primary/30 via-primary to-primary/30"
+					/>
 					<p className="text-lg text-muted-foreground text-balance">
 						Bring authentic Thai flavors to your special occasions
 					</p>

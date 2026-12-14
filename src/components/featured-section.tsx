@@ -1,8 +1,8 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { Utensils } from "lucide-react";
+import { ArrowRight, Utensils } from "lucide-react";
 
 const FEATURED_DISHES = [
 	{
@@ -31,10 +31,14 @@ export default function FeaturedSection() {
 	return (
 		<section className="pt-8 pb-16 px-4 bg-muted/50">
 			<div className="max-w-6xl mx-auto">
-				<div className="text-center mb-6">
-					<h2 className="text-4xl md:text-5xl lg:text-6xl text-accent mb-4 text-balance scroll-animate slide-in-up delay-100">
+				<div className="text-center mb-8">
+					<h2 className="text-4xl md:text-5xl lg:text-6xl text-accent mb-3 text-balance scroll-animate slide-in-up delay-100">
 						Featured Dishes
 					</h2>
+					<div
+						aria-hidden="true"
+						className="mx-auto mb-4 h-0.5 w-16 rounded-full bg-gradient-to-r from-primary/30 via-primary to-primary/30 scroll-animate slide-in-up delay-100"
+					/>
 					<p className="text-lg text-muted-foreground text-balance scroll-animate slide-in-up delay-200">
 						Discover our most popular authentic Thai creations
 					</p>
@@ -42,26 +46,37 @@ export default function FeaturedSection() {
 
 				<div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
 					{FEATURED_DISHES.map((dish) => (
-						<Card
+						<Link
 							key={dish.title}
-							className="group hover:shadow-lg transition-shadow duration-200 p-0 overflow-hidden bg-white scroll-animate scale-in delay-200"
+							href="/menu"
+							className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 scroll-animate scale-in delay-200"
 						>
-							<div className="relative h-48 w-full">
-								<Image
-									src={dish.src}
-									alt={dish.title}
-									fill
-									sizes="(max-width: 1024px) 50vw, 25vw"
-									className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
-								/>
-							</div>
-							<CardContent className="p-4">
-								<h3 className="text-lg mb-2">{dish.title}</h3>
-								<p className="text-sm text-muted-foreground">
-									{dish.description}
-								</p>
-							</CardContent>
-						</Card>
+							<Card className="h-full p-0 overflow-hidden bg-white border border-border transition-all duration-300 group-hover:shadow-lg group-hover:border-primary/60 group-hover:-translate-y-1">
+								<div className="relative h-48 w-full overflow-hidden">
+									<Image
+										src={dish.src}
+										alt={dish.title}
+										fill
+										sizes="(max-width: 1024px) 50vw, 25vw"
+										className="object-cover object-center group-hover:scale-105 transition-transform duration-300"
+									/>
+								</div>
+								<CardContent className="p-4 flex flex-col justify-between">
+									<div>
+										<h3 className="text-lg mb-1.5 group-hover:text-accent transition-colors">
+											{dish.title}
+										</h3>
+										<p className="text-sm text-muted-foreground">
+											{dish.description}
+										</p>
+									</div>
+									<span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-accent">
+										<span>See on menu</span>
+										<ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+									</span>
+								</CardContent>
+							</Card>
+						</Link>
 					))}
 				</div>
 

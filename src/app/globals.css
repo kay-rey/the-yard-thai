@@ -188,6 +188,66 @@
 	animation: float 3s ease-in-out infinite;
 }
 
+@keyframes hero-ken-burns {
+	from {
+		transform: scale(1.08);
+	}
+	to {
+		transform: scale(1);
+	}
+}
+
+@keyframes hero-reveal {
+	0% {
+		opacity: 0;
+		transform: translateY(115%);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes hero-line-draw {
+	0% {
+		opacity: 0;
+		transform: scaleX(0);
+	}
+	100% {
+		opacity: 1;
+		transform: scaleX(1);
+	}
+}
+
+@keyframes hero-soft-reveal {
+	0% {
+		opacity: 0;
+		filter: blur(6px);
+		transform: translateY(14px);
+	}
+	100% {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+
+.animate-hero-ken-burns {
+	animation: hero-ken-burns 7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-reveal {
+	animation: hero-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-line-draw {
+	animation: hero-line-draw 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-soft-reveal {
+	animation: hero-soft-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Scroll-triggered animations (progressively enhanced only when JS sets scroll-anim-ready) */
 .scroll-animate {
 	transition: opacity 0.7s ease-out, transform 0.7s ease-out;
@@ -280,9 +340,14 @@ html.scroll-anim-ready .scroll-animate.scale-in:not(.in-view) {
 
 @media (prefers-reduced-motion: reduce) {
 	.animate-fade-in,
-	.animate-fade-in-up {
+	.animate-fade-in-up,
+	.animate-hero-ken-burns,
+	.animate-hero-reveal,
+	.animate-hero-line-draw,
+	.animate-hero-soft-reveal {
 		opacity: 1;
 		transform: none;
+		filter: none;
 		animation: none;
 	}
 
