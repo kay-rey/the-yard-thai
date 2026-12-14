@@ -1,18 +1,24 @@
 import { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/restaurant-info";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-	const baseUrl = "https://theyardthai.com";
 	const currentDate = new Date().toISOString();
 
 	return [
 		{
-			url: baseUrl,
+			url: SITE_URL,
 			lastModified: currentDate,
 			changeFrequency: "weekly",
 			priority: 1,
 		},
 		{
-			url: `${baseUrl}/menu`,
+			url: `${SITE_URL}/menu`,
+			lastModified: currentDate,
+			changeFrequency: "weekly",
+			priority: 0.9,
+		},
+		{
+			url: `${SITE_URL}/catering`,
 			lastModified: currentDate,
 			changeFrequency: "monthly",
 			priority: 0.8,

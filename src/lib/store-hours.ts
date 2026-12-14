@@ -1,111 +1,91 @@
-// Function to check store status (open, closing soon, or closed)
-export const getStoreStatus = () => {
-	// Get current time in Pacific timezone (Agoura Hills timezone)
-	const now = new Date();
-	const pacificTime = new Date(
-		now.toLocaleString("en-US", { timeZone: "America/Los_Angeles" })
-	);
-	const currentDay = pacificTime.getDay(); // 0 = Sunday, 1 = Monday, etc.
-	const currentTime = pacificTime.getHours() * 100 + pacificTime.getMinutes(); // Convert to HHMM format
+import { STORE_HOURS_SCHEDULE } from "@/lib/restaurant-info";
 
-	// Define hours for each day
-	const hours = {
-		0: {
-			// Sunday
-			open1: 1130,
-			close1: 1430, // 11:30 AM - 2:30 PM
-			open2: 1600,
-			close2: 2015, // 4:00 PM - 8:15 PM
-		},
-		1: {
-			// Monday
-			open1: 1100,
-			close1: 1430, // 11:00 AM - 2:30 PM
-			open2: 1600,
-			close2: 2015, // 4:00 PM - 8:15 PM
-		},
-		2: {
-			// Tuesday
-			open1: 1100,
-			close1: 1430, // 11:00 AM - 2:30 PM
-			open2: 1600,
-			close2: 2015, // 4:00 PM - 8:15 PM
-		},
-		3: {
-			// Wednesday
-			open1: 1100,
-			close1: 1430, // 11:00 AM - 2:30 PM
-			open2: 1600,
-			close2: 2015, // 4:00 PM - 8:15 PM
-		},
-		4: {
-			// Thursday
-			open1: 1100,
-			close1: 1430, // 11:00 AM - 2:30 PM
-			open2: 1600,
-			close2: 2015, // 4:00 PM - 8:15 PM
-		},
-		5: {
-			// Friday
-			open1: 1100,
-			close1: 1430, // 11:00 AM - 2:30 PM
-			open2: 1600,
-			close2: 2030, // 4:00 PM - 8:30 PM
-		},
-		6: {
-			// Saturday
-			open1: 1100,
-			close1: 1430, // 11:00 AM - 2:30 PM
-			open2: 1600,
-			close2: 2030, // 4:00 PM - 8:30 PM
-		},
-	};
+export type StoreStatusKey = "open" | "closing-soon" | "closed";
 
-	const todayHours = hours[currentDay as keyof typeof hours];
+export interface StoreStatusMeta {
+	status: StoreStatusKey;
+	isOpen: boolean;
+	text: string;
+	circleColor: string;
+	lightTextColor: string;
+	darkTextColor: string;
+}
 
-	// Check if current time falls within either open period
-	const isOpen =
-		(currentTime >= todayHours.open1 && currentTime <= todayHours.close1) ||
-		(currentTime >= todayHours.open2 && currentTime <= todayHours.close2);
+export const STORE_STATUS_META: Record<StoreStatusKey, StoreStatusMeta> = {
+	open: {
+		status: "open",
+		isOpen: true,
+		text: "Open Now",
+		circleColor: "bg-emerald-500",
+		lightTextColor: "text-emerald-700",
+		darkTextColor: "text-emerald-300",
+	},
+	"closing-soon": {
+		status: "closing-soon",
+		isOpen: true,
+		text: "Closing Soon",
+		circleColor: "bg-amber-500",
+		lightTextColor: "text-amber-700",
+		darkTextColor: "text-amber-300",
+	},
+	closed: {
+		status: "closed",
+		isOpen: false,
+		text: "Closed",
+		circleColor: "bg-red-500",
+		lightTextColor: "text-red-700",
+		darkTextColor: "text-red-300",
+	},
+};
 
-	// Check if closing soon (15 minutes before closing)
-	const closingSoon1 =
-		currentTime >= todayHours.close1 - 15 && currentTime < todayHours.close1;
-	const closingSoon2 =
-		currentTime >= todayHours.close2 - 15 && currentTime < todayHours.close2;
-	const isClosingSoon = closingSoon1 || closingSoon2;
+function parseHHMMToMinutes(timeStr: string): number {
+	const [hoursStr, minutesStr] = timeStr.split(":");
+	return Number(hoursStr) * 60 + Number(minutesStr);
+}
 
-	if (isClosingSoon) {
-		return {
-			status: "closing-soon",
-			isOpen: true,
-			text: "Closing Soon",
-			circleColor: "bg-orange-500",
-			textColor: "text-orange-600",
-			textColorFooter: "text-orange-400",
-		};
-	} else if (isOpen) {
-		return {
-			status: "open",
-			isOpen: true,
-			text: "Open",
-			circleColor: "bg-green-500",
-			textColor: "text-green-600",
-			textColorFooter: "text-green-400",
-		};
-	} else {
-		return {
-			status: "closed",
-			isOpen: false,
-			text: "Closed",
-			circleColor: "bg-red-500",
-			textColor: "text-red-600",
-			textColorFooter: "text-red-400",
-		};
+const pacificFormatter = new Intl.DateTimeFormat("en-US", {
+	timeZone: "America/Los_Angeles",
+	weekday: "short",
+	hour: "2-digit",
+	minute: "2-digit",
+	hour12: false,
+});
+
+export function getStoreStatusKey(now: Date = new Date()): StoreStatusKey {
+	const parts = pacificFormatter.formatToParts(now);
+	const weekdayPart = parts.find((p) => p.type === "weekday")?.value;
+	const hourPart = parts.find((p) => p.type === "hour")?.value;
+	const minutePart = parts.find((p) => p.type === "minute")?.value;
+
+	const schedule = STORE_HOURS_SCHEDULE.find((s) => s.shortDay === weekdayPart);
+	if (!schedule || hourPart === undefined || minutePart === undefined) {
+		return "closed";
 	}
-};
 
-// Legacy function for backward compatibility
-export const isStoreOpen = () => {
-	return getStoreStatus().isOpen;
-};
+	const hour = Number(hourPart) === 24 ? 0 : Number(hourPart);
+	const minute = Number(minutePart);
+	const currentMinutes = hour * 60 + minute;
+
+	let isOpen = false;
+	let isClosingSoon = false;
+
+	for (const period of schedule.periods) {
+		const openMinutes = parseHHMMToMinutes(period.open);
+		const closeMinutes = parseHHMMToMinutes(period.close);
+
+		if (currentMinutes >= openMinutes && currentMinutes < closeMinutes) {
+			isOpen = true;
+			if (currentMinutes >= closeMinutes - 15) {
+				isClosingSoon = true;
+			}
+		}
+	}
+
+	if (isClosingSoon) return "closing-soon";
+	if (isOpen) return "open";
+	return "closed";
+}
+
+export function getStoreStatus(now: Date = new Date()): StoreStatusMeta {
+	return STORE_STATUS_META[getStoreStatusKey(now)];
+}

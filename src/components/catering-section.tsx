@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Phone, Users, Calendar, Utensils } from "lucide-react";
+import { Phone, Users, Calendar, Utensils, ArrowRight } from "lucide-react";
 import CateringCarousel from "@/components/catering-carousel";
+import { PHONE_HREF } from "@/lib/restaurant-info";
 
 export default function CateringSection() {
 	return (
-		<section className="pt-4 pb-8 px-4 md:pt-8 md:pb-16 md:px-6 lg:px-8 bg-gradient-to-b from-muted/50 to-background">
+		<section className="pt-4 pb-12 px-4 md:pt-8 md:pb-16 md:px-6 lg:px-8 bg-gradient-to-b from-muted/50 to-background">
 			<div className="mx-auto max-w-6xl">
 				{/* Header */}
 				<div className="text-center mb-4 md:mb-6">
 					<h2 className="text-4xl md:text-5xl lg:text-6xl text-accent mb-4 text-balance">
-						Catering & Special Events
+						Catering &amp; Special Events
 					</h2>
 					<p className="text-lg text-muted-foreground text-balance">
 						Bring authentic Thai flavors to your special occasions
@@ -43,15 +44,27 @@ export default function CateringSection() {
 						</div>
 
 						{/* Call to Action */}
-						<div className="text-center mt-8">
+						<div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start mt-8">
 							<Button
 								variant="default"
+								size="lg"
 								asChild
-								className="w-full md:w-auto text-lg font-bold inline-flex items-center space-x-2"
+								className="w-full sm:w-auto text-base sm:text-lg font-bold"
 							>
-								<Link href="tel:+18185327272">
+								<a href={PHONE_HREF}>
 									<Phone className="h-5 w-5" />
-									<span>Call for Catering Inquiries</span>
+									<span>Call for Catering</span>
+								</a>
+							</Button>
+							<Button
+								variant="outline"
+								size="lg"
+								asChild
+								className="w-full sm:w-auto text-base sm:text-lg font-bold"
+							>
+								<Link href="/catering">
+									<span>View Catering &amp; Gallery</span>
+									<ArrowRight className="h-5 w-5" />
 								</Link>
 							</Button>
 						</div>
@@ -60,11 +73,11 @@ export default function CateringSection() {
 
 				{/* Event Types Grid */}
 				<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-					<Card className="group hover:shadow-lg transition-shadow duration-200">
+					<Card className="group hover:shadow-lg transition-shadow duration-200 bg-white">
 						<CardContent className="p-6 text-center">
 							<div className="mb-4 flex justify-center">
-								<div className="p-3 rounded-full bg-primary/10">
-									<Users className="h-8 w-8 text-primary" />
+								<div className="p-3 rounded-full bg-primary/20">
+									<Users className="h-8 w-8 text-accent" />
 								</div>
 							</div>
 							<h3 className="text-xl font-medium mb-2 text-accent">
@@ -77,11 +90,11 @@ export default function CateringSection() {
 						</CardContent>
 					</Card>
 
-					<Card className="group hover:shadow-lg transition-shadow duration-200 ">
+					<Card className="group hover:shadow-lg transition-shadow duration-200 bg-white">
 						<CardContent className="p-6 text-center">
 							<div className="mb-4 flex justify-center">
-								<div className="p-3 rounded-full bg-primary/10">
-									<Calendar className="h-8 w-8 text-primary" />
+								<div className="p-3 rounded-full bg-primary/20">
+									<Calendar className="h-8 w-8 text-accent" />
 								</div>
 							</div>
 							<h3 className="text-xl font-medium mb-2 text-accent">
@@ -94,11 +107,11 @@ export default function CateringSection() {
 						</CardContent>
 					</Card>
 
-					<Card className="group hover:shadow-lg transition-shadow duration-200 ">
+					<Card className="group hover:shadow-lg transition-shadow duration-200 bg-white">
 						<CardContent className="p-6 text-center">
 							<div className="mb-4 flex justify-center">
-								<div className="p-3 rounded-full bg-primary/10">
-									<Utensils className="h-8 w-8 text-primary" />
+								<div className="p-3 rounded-full bg-primary/20">
+									<Utensils className="h-8 w-8 text-accent" />
 								</div>
 							</div>
 							<h3 className="text-xl font-medium mb-2 text-accent">

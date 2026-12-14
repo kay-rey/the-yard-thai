@@ -15,22 +15,5 @@ export const dynamic = "force-static";
 export { metadata, viewport } from "next-sanity/studio";
 
 export default function StudioPage() {
-	return (
-		<div
-			style={{
-				position: "fixed",
-				top: 0,
-				left: 0,
-				right: 0,
-				bottom: 0,
-				zIndex: 9999,
-				backgroundColor: "white",
-				width: "100vw",
-				height: "100vh",
-				overflow: "hidden",
-			}}
-		>
-			<NextStudio config={config} />
-		</div>
-	);
+	return <NextStudio config={config} />;
 }

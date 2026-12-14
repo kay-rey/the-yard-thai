@@ -1,15 +1,21 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import {
 	Dialog,
 	DialogContent,
-	DialogTrigger,
+	DialogDescription,
 	DialogTitle,
 } from "@/components/ui/dialog";
 
-// Curated selection of the best catering images
-const cateringImages = [
+interface CateringImage {
+	src: string;
+	alt: string;
+	title: string;
+}
+
+const cateringImages: CateringImage[] = [
 	{
 		src: "/images/catering/catering-spread.JPG",
 		alt: "Beautiful catering spread showcasing variety of Thai dishes",
@@ -73,6 +79,10 @@ const cateringImages = [
 ];
 
 export default function CateringGallery() {
+	const [selectedImage, setSelectedImage] = useState<CateringImage | null>(
+		null
+	);
+
 	return (
 		<div className="py-8 px-4 md:px-6 lg:px-8">
 			<div className="mx-auto max-w-6xl">
@@ -89,48 +99,70 @@ export default function CateringGallery() {
 
 				{/* Image Grid */}
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-					{cateringImages.map((image, index) => (
-						<Dialog key={index}>
-							<DialogTrigger asChild>
-								<div className="group cursor-pointer">
-									<div className="relative h-64 w-full overflow-hidden rounded-lg">
-										<Image
-											src={image.src}
-											alt={image.alt}
-											fill
-											className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
-											sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-										/>
-										<div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
-										<div className="absolute bottom-0 left-0 right-0 p-4 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-											<h3 className="text-lg font-semibold">{image.title}</h3>
-										</div>
-									</div>
+					{cateringImages.map((image) => (
+						<button
+							key={image.src}
+							type="button"
+							onClick={() => setSelectedImage(image)}
+							aria-label={`View ${image.title}`}
+							className="group cursor-pointer text-left w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+						>
+							<div className="relative h-64 w-full overflow-hidden rounded-lg">
+								<Image
+									src={image.src}
+									alt={image.alt}
+									fill
+									className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
+									sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+								/>
+								<div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300" />
+								<div className="absolute bottom-0 left-0 right-0 p-4 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300">
+									<h3 className="text-lg font-semibold">{image.title}</h3>
 								</div>
-							</DialogTrigger>
-							<DialogContent className="max-w-4xl p-0">
-								<DialogTitle className="sr-only">{image.title}</DialogTitle>
-								<div className="relative">
-									<Image
-										src={image.src}
-										alt={image.alt}
-										width={1200}
-										height={800}
-										className="w-full h-auto rounded-lg"
-										sizes="(max-width: 1024px) 100vw, 80vw"
-									/>
-									<div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-6 rounded-b-lg">
-										<h3 className="text-2xl font-bold text-white mb-2">
-											{image.title}
-										</h3>
-										<p className="text-white/90">{image.alt}</p>
-									</div>
-								</div>
-							</DialogContent>
-						</Dialog>
+							</div>
+						</button>
 					))}
 				</div>
 			</div>
+
+			{/* Controlled Lightbox Dialog */}
+			<Dialog
+				open={!!selectedImage}
+				onOpenChange={(open) => {
+					if (!open) setSelectedImage(null);
+				}}
+			>
+				<DialogContent className="max-w-4xl p-0 overflow-hidden">
+					{selectedImage && (
+						<>
+							<DialogTitle className="sr-only">
+								{selectedImage.title}
+							</DialogTitle>
+							<DialogDescription className="sr-only">
+								{selectedImage.alt}
+							</DialogDescription>
+							<div className="relative">
+								<Image
+									src={selectedImage.src}
+									alt={selectedImage.alt}
+									width={1200}
+									height={800}
+									className="w-full h-auto max-h-[85vh] object-contain bg-black"
+									sizes="(max-width: 1024px) 100vw, 80vw"
+								/>
+								<div className="bg-black/80 p-5">
+									<h3 className="text-xl sm:text-2xl font-bold text-white mb-1">
+										{selectedImage.title}
+									</h3>
+									<p className="text-sm sm:text-base text-white/90">
+										{selectedImage.alt}
+									</p>
+								</div>
+							</div>
+						</>
+					)}
+				</DialogContent>
+			</Dialog>
 		</div>
 	);
 }

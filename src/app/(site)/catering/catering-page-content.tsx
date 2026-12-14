@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,9 +7,13 @@ import {
 	Calendar,
 	Utensils,
 	CheckCircle,
-	Star,
+	Package,
+	Clock,
+	Sparkles,
 } from "lucide-react";
 import CateringGallery from "@/components/catering-gallery";
+import CateringInquiryForm from "@/components/catering-inquiry-form";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/restaurant-info";
 
 export default function CateringPageContent() {
 	return (
@@ -19,7 +22,7 @@ export default function CateringPageContent() {
 			<section className="bg-gradient-to-b from-primary/10 to-background py-6 md:py-8">
 				<div className="container mx-auto px-4 text-center">
 					<h1 className="text-4xl md:text-6xl text-foreground mb-4">
-						Catering & Special Events
+						Catering &amp; Special Events
 					</h1>
 					<p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
 						Bring the authentic flavors of Thailand to your special occasions
@@ -58,11 +61,11 @@ export default function CateringPageContent() {
 					</div>
 
 					<div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-						<Card className="group hover:shadow-lg transition-shadow duration-200">
+						<Card className="group hover:shadow-lg transition-shadow duration-200 bg-white">
 							<CardContent className="p-6 text-center">
 								<div className="mb-4 flex justify-center">
-									<div className="p-3 rounded-full bg-primary/10">
-										<Users className="h-8 w-8 text-primary" />
+									<div className="p-3 rounded-full bg-primary/20">
+										<Users className="h-8 w-8 text-accent" />
 									</div>
 								</div>
 								<h3 className="text-xl font-medium mb-3 text-accent">
@@ -81,11 +84,11 @@ export default function CateringPageContent() {
 							</CardContent>
 						</Card>
 
-						<Card className="group hover:shadow-lg transition-shadow duration-200">
+						<Card className="group hover:shadow-lg transition-shadow duration-200 bg-white">
 							<CardContent className="p-6 text-center">
 								<div className="mb-4 flex justify-center">
-									<div className="p-3 rounded-full bg-primary/10">
-										<Calendar className="h-8 w-8 text-primary" />
+									<div className="p-3 rounded-full bg-primary/20">
+										<Calendar className="h-8 w-8 text-accent" />
 									</div>
 								</div>
 								<h3 className="text-xl font-medium mb-3 text-accent">
@@ -104,11 +107,11 @@ export default function CateringPageContent() {
 							</CardContent>
 						</Card>
 
-						<Card className="group hover:shadow-lg transition-shadow duration-200">
+						<Card className="group hover:shadow-lg transition-shadow duration-200 bg-white">
 							<CardContent className="p-6 text-center">
 								<div className="mb-4 flex justify-center">
-									<div className="p-3 rounded-full bg-primary/10">
-										<Utensils className="h-8 w-8 text-primary" />
+									<div className="p-3 rounded-full bg-primary/20">
+										<Utensils className="h-8 w-8 text-accent" />
 									</div>
 								</div>
 								<h3 className="text-xl font-medium mb-3 text-accent">
@@ -130,23 +133,79 @@ export default function CateringPageContent() {
 				</div>
 			</section>
 
+			{/* Tray Sizes & Planning Info */}
+			<section className="py-12 px-4 md:px-6 lg:px-8 border-y border-border/60">
+				<div className="mx-auto max-w-6xl">
+					<div className="text-center mb-10">
+						<h2 className="text-3xl text-accent sm:text-4xl lg:text-5xl mb-3">
+							Trays &amp; Ordering Details
+						</h2>
+						<p className="text-muted-foreground text-lg text-balance">
+							Flexible party-tray sizing tailored to your guest count and
+							dietary preferences
+						</p>
+					</div>
+					<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+						<Card className="bg-white border-border">
+							<CardContent className="p-6 text-center space-y-2">
+								<div className="mx-auto w-fit p-3 rounded-full bg-primary/20">
+									<Package className="h-6 w-6 text-accent" />
+								</div>
+								<h3 className="text-lg font-medium text-accent">
+									Half &amp; Full Trays
+								</h3>
+								<p className="text-sm text-muted-foreground leading-relaxed">
+									Half trays comfortably serve 8–10 guests; full trays serve
+									16–20 guests for noodles, curries, fried rice, and appetizers.
+								</p>
+							</CardContent>
+						</Card>
+						<Card className="bg-white border-border">
+							<CardContent className="p-6 text-center space-y-2">
+								<div className="mx-auto w-fit p-3 rounded-full bg-primary/20">
+									<Sparkles className="h-6 w-6 text-accent" />
+								</div>
+								<h3 className="text-lg font-medium text-accent">
+									Dietary &amp; Spice Customization
+								</h3>
+								<p className="text-sm text-muted-foreground leading-relaxed">
+									Vegetarian, vegan-friendly, and adjustable spice levels (mild
+									to Thai hot) so every guest at your table can enjoy.
+								</p>
+							</CardContent>
+						</Card>
+						<Card className="bg-white border-border">
+							<CardContent className="p-6 text-center space-y-2">
+								<div className="mx-auto w-fit p-3 rounded-full bg-primary/20">
+									<Clock className="h-6 w-6 text-accent" />
+								</div>
+								<h3 className="text-lg font-medium text-accent">
+									Advance Notice
+								</h3>
+								<p className="text-sm text-muted-foreground leading-relaxed">
+									24–48 hours advance notice is recommended for party trays and
+									custom event menus. Pickup or local coordination available.
+								</p>
+							</CardContent>
+						</Card>
+					</div>
+				</div>
+			</section>
+
 			{/* Benefits Section */}
 			<section className="py-16 px-4 md:px-6 lg:px-8">
 				<div className="mx-auto max-w-6xl">
-					{/* Header */}
 					<div className="text-center mb-12">
 						<h2 className="text-center mb-6 text-3xl text-accent sm:text-4xl lg:text-5xl">
 							Why Choose Our Catering?
 						</h2>
 					</div>
 
-					{/* Content Grid */}
 					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-						{/* Benefit 1 */}
 						<div className="text-center">
 							<div className="mb-4 flex justify-center">
-								<div className="p-3 rounded-full bg-primary/10">
-									<CheckCircle className="h-8 w-8 text-primary" />
+								<div className="p-3 rounded-full bg-primary/20">
+									<CheckCircle className="h-8 w-8 text-accent" />
 								</div>
 							</div>
 							<h3 className="text-lg font-medium mb-3 text-accent">
@@ -158,11 +217,10 @@ export default function CateringPageContent() {
 							</p>
 						</div>
 
-						{/* Benefit 2 */}
 						<div className="text-center">
 							<div className="mb-4 flex justify-center">
-								<div className="p-3 rounded-full bg-primary/10">
-									<CheckCircle className="h-8 w-8 text-primary" />
+								<div className="p-3 rounded-full bg-primary/20">
+									<CheckCircle className="h-8 w-8 text-accent" />
 								</div>
 							</div>
 							<h3 className="text-lg font-medium mb-3 text-accent">
@@ -174,11 +232,10 @@ export default function CateringPageContent() {
 							</p>
 						</div>
 
-						{/* Benefit 3 */}
 						<div className="text-center">
 							<div className="mb-4 flex justify-center">
-								<div className="p-3 rounded-full bg-primary/10">
-									<CheckCircle className="h-8 w-8 text-primary" />
+								<div className="p-3 rounded-full bg-primary/20">
+									<CheckCircle className="h-8 w-8 text-accent" />
 								</div>
 							</div>
 							<h3 className="text-lg font-medium mb-3 text-accent">
@@ -190,15 +247,14 @@ export default function CateringPageContent() {
 							</p>
 						</div>
 
-						{/* Benefit 4 */}
 						<div className="text-center">
 							<div className="mb-4 flex justify-center">
-								<div className="p-3 rounded-full bg-primary/10">
-									<CheckCircle className="h-8 w-8 text-primary" />
+								<div className="p-3 rounded-full bg-primary/20">
+									<CheckCircle className="h-8 w-8 text-accent" />
 								</div>
 							</div>
 							<h3 className="text-lg font-medium mb-3 text-accent">
-								Fresh & Quality Ingredients
+								Fresh &amp; Quality Ingredients
 							</h3>
 							<p className="text-muted-foreground text-sm leading-relaxed">
 								We use only the freshest ingredients and traditional cooking
@@ -212,38 +268,31 @@ export default function CateringPageContent() {
 			{/* Gallery Section */}
 			<CateringGallery />
 
-			{/* Call to Action */}
-			<section className="py-16 px-4 md:px-6 lg:px-8 bg-gradient-to-b from-background to-primary/5">
-				<div className="mx-auto max-w-4xl text-center">
-					<div className="mb-8">
-						<h2 className="text-center mb-6 text-3xl text-accent sm:text-4xl lg:text-5xl">
+			{/* Call to Action & Inquiry Planner */}
+			<section className="py-16 px-4 md:px-6 lg:px-8 bg-gradient-to-b from-background to-primary/10">
+				<div className="mx-auto max-w-4xl text-center space-y-10">
+					<div>
+						<h2 className="text-center mb-4 text-3xl text-accent sm:text-4xl lg:text-5xl">
 							Ready to Plan Your Event?
 						</h2>
-						<p className="text-lg text-muted-foreground text-balance">
-							Contact us today to discuss your catering needs and let us create
-							an unforgettable dining experience for your special occasion
+						<p className="text-lg text-muted-foreground text-balance mb-6">
+							Call us directly or prepare your event summary below for a fast
+							custom quote.
 						</p>
-					</div>
-
-					<div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
 						<Button
 							variant="default"
 							asChild
-							className="text-lg font-bold flex items-center space-x-2 px-8 py-3"
+							size="lg"
+							className="text-lg font-bold px-8 py-3"
 						>
-							<Link href="tel:+18185327272">
+							<a href={PHONE_HREF}>
 								<Phone className="h-5 w-5" />
-								<span>Call (818) 532-7272</span>
-							</Link>
+								<span>Call {PHONE_DISPLAY}</span>
+							</a>
 						</Button>
-						<div className="text-sm text-muted-foreground">
-							<p>Available for consultation and booking</p>
-							<p className="flex items-center justify-center space-x-1 mt-1">
-								<Star className="h-4 w-4 text-primary fill-current" />
-								<span>4.5-star rated catering service</span>
-							</p>
-						</div>
 					</div>
+
+					<CateringInquiryForm />
 				</div>
 			</section>
 		</div>

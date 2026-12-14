@@ -1,95 +1,156 @@
 import Link from "next/link";
-import { Instagram, MapPin } from "lucide-react";
-import { getStoreStatus } from "@/lib/store-hours";
+import { Instagram, MapPin, Phone } from "lucide-react";
+import StoreStatusBadge from "@/components/store-status-badge";
+import {
+	ADDRESS,
+	GOOGLE_MAPS_URL,
+	HOURS_DISPLAY,
+	PHONE_DISPLAY,
+	PHONE_HREF,
+	RESTAURANT_NAME,
+	SOCIAL_LINKS,
+	TAGLINE,
+	TOAST_ORDER_URL,
+} from "@/lib/restaurant-info";
 
 export default function Footer() {
 	const currentYear = new Date().getFullYear();
 
-	const storeStatus = getStoreStatus();
-
 	return (
 		<footer className="bg-foreground text-background">
-			<div className="container mx-auto px-4 py-8">
-				<div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
-					{/* Restaurant Info */}
-					<div className="space-y-2">
-						<h3 className="text-xl text-background">The Yard Thai Cuisine</h3>
+			<div className="container mx-auto px-4 py-10">
+				<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center sm:text-left">
+					{/* Restaurant Info & Address */}
+					<div className="space-y-3">
+						<h3 className="text-xl text-background">{RESTAURANT_NAME}</h3>
 						<p className="text-background/90 text-md font-parisienne">
-							A Taste of Tradition
+							{TAGLINE}
 						</p>
+						<div className="space-y-1.5 text-sm text-background/85 pt-1">
+							<p>
+								<a
+									href={GOOGLE_MAPS_URL}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="inline-flex items-center justify-center sm:justify-start gap-1.5 hover:text-primary transition-colors"
+								>
+									<MapPin className="h-4 w-4 shrink-0" />
+									<span>{ADDRESS.full}</span>
+								</a>
+							</p>
+							<p>
+								<a
+									href={PHONE_HREF}
+									className="inline-flex items-center justify-center sm:justify-start gap-1.5 hover:text-primary transition-colors"
+								>
+									<Phone className="h-4 w-4 shrink-0" />
+									<span>{PHONE_DISPLAY}</span>
+								</a>
+							</p>
+						</div>
 					</div>
 
 					{/* Hours */}
 					<div className="space-y-4">
-						<div className="flex items-center justify-center md:justify-start space-x-3">
+						<div className="flex items-center justify-center sm:justify-start space-x-3">
 							<h4 className="text-lg text-background">Hours</h4>
-							{/* Store Status Indicator */}
-							<div className="flex items-center space-x-2">
-								<div
-									className={`w-3 h-3 rounded-full ${storeStatus.circleColor}`}
-									style={{
-										boxShadow: "0 0 0 0.5px rgba(255,255,255,0.3)",
-									}}
-								></div>
-								<span
-									className={`text-sm font-medium ${storeStatus.textColorFooter}`}
-									style={{
-										textShadow:
-											"-0.5px -0.5px 0 rgba(255,255,255,0.1), 0.5px -0.5px 0 rgba(255,255,255,0.1), -0.5px 0.5px 0 rgba(255,255,255,0.1), 0.5px 0.5px 0 rgba(255,255,255,0.1)",
-									}}
-								>
-									{storeStatus.text}
-								</span>
-							</div>
+							<StoreStatusBadge variant="dark" />
 						</div>
 
-						{/* --- UPDATED HOURS SECTION --- */}
-						<div className="text-background/90 text-sm space-y-1">
-							<p>Mon - Thu: 11:00 AM - 2:30 PM, 4:00 PM - 8:15 PM</p>
-							<p>Fri - Sat: 11:00 AM - 2:30 PM, 4:00 PM - 8:30 PM</p>
-							<p>Sunday: 11:30 AM - 2:30 PM, 4:00 PM - 8:15 PM</p>
+						<div className="text-background/90 text-sm space-y-1.5">
+							{HOURS_DISPLAY.map((row) => (
+								<p key={row.days}>
+									<span className="font-semibold">{row.days}:</span>{" "}
+									{row.hours}
+								</p>
+							))}
 						</div>
+					</div>
+
+					{/* Quick Links */}
+					<div className="space-y-4">
+						<h4 className="text-lg text-background">Explore</h4>
+						<ul className="space-y-2 text-sm text-background/90">
+							<li>
+								<Link
+									href="/"
+									className="hover:text-primary transition-colors"
+								>
+									Home
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/menu"
+									className="hover:text-primary transition-colors"
+								>
+									Our Menu
+								</Link>
+							</li>
+							<li>
+								<Link
+									href="/catering"
+									className="hover:text-primary transition-colors"
+								>
+									Catering &amp; Events
+								</Link>
+							</li>
+							<li>
+								<a
+									href={TOAST_ORDER_URL}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="hover:text-primary transition-colors font-semibold"
+								>
+									Order Online (Toast)
+								</a>
+							</li>
+						</ul>
 					</div>
 
 					{/* Social Media */}
 					<div className="space-y-4">
 						<h4 className="text-lg text-background">Follow Us</h4>
-						<div className="flex justify-center md:justify-start space-x-4">
-							<Link
-								href="https://instagram.com"
+						<div className="flex justify-center sm:justify-start space-x-4">
+							<a
+								href={SOCIAL_LINKS.instagram}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="text-background/90 hover:text-accent transition-colors"
+								className="inline-flex items-center gap-1.5 text-background/90 hover:text-primary transition-colors text-sm"
 								aria-label="Follow us on Instagram"
 							>
-								<Instagram className="h-6 w-6" />
-							</Link>
-							<Link
-								href="https://yelp.com"
+								<Instagram className="h-5 w-5" />
+								<span>Instagram</span>
+							</a>
+							<a
+								href={SOCIAL_LINKS.yelp}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="text-background/90 hover:text-accent transition-colors"
+								className="inline-flex items-center gap-1.5 text-background/90 hover:text-primary transition-colors text-sm"
 								aria-label="Find us on Yelp"
 							>
-								<MapPin className="h-6 w-6" />
-							</Link>
+								<MapPin className="h-5 w-5" />
+								<span>Yelp</span>
+							</a>
 						</div>
 					</div>
 				</div>
 
 				{/* Bottom Bar */}
-				<div className="border-t border-background/80 mt-8 pt-6">
+				<div className="border-t border-background/30 mt-8 pt-6">
 					<div className="flex flex-col md:flex-row justify-between items-center space-y-2 md:space-y-0">
 						<p className="text-background/80 text-sm">
-							© {currentYear} The Yard Thai Cuisine. All rights reserved.
+							© {currentYear} {RESTAURANT_NAME}. All rights reserved.
 						</p>
 						<p>
-							<Link
+							<a
 								href="https://kevbreyes.com/"
-								className="text-sm text-background/80 hover:text-accent transition-colors"
+								target="_blank"
+								rel="noopener noreferrer"
+								className="text-sm text-background/80 hover:text-primary transition-colors"
 							>
 								Made by 🐨
-							</Link>
+							</a>
 						</p>
 					</div>
 				</div>

@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import MenuSection from "@/components/menu-section";
 import { getMenuItems } from "@/lib/menu-data";
+import { generateBreadcrumbStructuredData } from "@/lib/structured-data";
+import { RESTAURANT_NAME, SITE_URL } from "@/lib/restaurant-info";
 
 export const metadata: Metadata = {
-	title: "Menu - Authentic Thai Cuisine | The Yard Thai Cuisine",
+	title: "Menu - Authentic Thai Cuisine",
 	description:
-		"Explore our 4.5-star rated authentic Thai menu featuring pad thai, curries, noodles, and traditional dishes. Fresh ingredients, traditional recipes, and exceptional taste at The Yard Thai Cuisine, a women-owned and operated restaurant in Agoura Hills.",
+		"Explore our authentic Thai menu featuring pad thai, curries, noodles, soups, and traditional dishes. Fresh ingredients, traditional recipes, and vegetarian options at The Yard Thai Cuisine in Agoura Hills.",
+	alternates: {
+		canonical: "/menu",
+	},
 	keywords: [
 		"Thai menu",
 		"pad thai menu",
@@ -28,39 +33,33 @@ export const metadata: Metadata = {
 		"Spicy Eggplant",
 		"Crab Fried Rice",
 		"women-owned restaurant",
-		"women-owned business",
 	],
 	openGraph: {
-		title: "Menu - Authentic Thai Cuisine | The Yard Thai Cuisine",
+		title: `Menu - Authentic Thai Cuisine | ${RESTAURANT_NAME}`,
 		description:
-			"Explore our 4.5-star rated authentic Thai menu featuring pad thai, curries, noodles, and traditional dishes. Fresh ingredients, traditional recipes, and exceptional taste at our women-owned and operated restaurant.",
-		url: "https://theyardthai.com/menu",
-		images: [
-			{
-				url: "https://theyardthai.com/images/logo/hero.jpg",
-				width: 1200,
-				height: 630,
-				alt: "The Yard Thai Cuisine - Authentic Thai restaurant with delicious Pad Thai",
-			},
-		],
+			"Explore our authentic Thai menu featuring pad thai, curries, noodles, and traditional dishes crafted fresh in Agoura Hills.",
+		url: `${SITE_URL}/menu`,
 	},
 	twitter: {
-		title: "Menu - Authentic Thai Cuisine | The Yard Thai Cuisine",
+		title: `Menu - Authentic Thai Cuisine | ${RESTAURANT_NAME}`,
 		description:
-			"Explore our 4.5-star rated authentic Thai menu featuring pad thai, curries, noodles, and traditional dishes. Fresh ingredients, traditional recipes, and exceptional taste at our women-owned and operated restaurant.",
-		images: ["https://theyardthai.com/images/logo/hero.jpg"],
+			"Explore our authentic Thai menu featuring pad thai, curries, noodles, and traditional dishes crafted fresh in Agoura Hills.",
 	},
 };
 
-// Static page - no revalidation needed
-// Menu updates only when you manually redeploy or restart the server
-// This prevents any background fetching while users are browsing
-
+// Menu data is fetched via sanityFetch + SanityLive for automatic published updates
 export default async function MenuPage() {
 	const menuItems = await getMenuItems();
 
 	return (
 		<div className="min-h-screen bg-background">
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{
+					__html: JSON.stringify(generateBreadcrumbStructuredData("/menu")),
+				}}
+			/>
+
 			{/* Hero Section */}
 			<section className="bg-gradient-to-b from-primary/10 to-background py-6 md:py-8">
 				<div className="container mx-auto px-4 text-center">

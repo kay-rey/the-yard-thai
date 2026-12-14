@@ -99,6 +99,19 @@ export default defineType({
 			type: "boolean",
 			initialValue: false,
 		}),
+		defineField({
+			name: "glutenFree",
+			title: "Gluten-Free",
+			type: "boolean",
+			initialValue: false,
+		}),
+		defineField({
+			name: "available",
+			title: "Available on Menu",
+			type: "boolean",
+			description: "Turn off to temporarily hide an out-of-stock item without deleting it.",
+			initialValue: true,
+		}),
 	],
 	preview: {
 		select: {

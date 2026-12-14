@@ -8,12 +8,3 @@ export const client = createClient({
 	apiVersion,
 	useCdn: process.env.NODE_ENV === "production",
 });
-
-// Server client for ISR revalidation
-export const serverClient = createClient({
-	projectId,
-	dataset,
-	apiVersion,
-	useCdn: false,
-	token: process.env.SANITY_API_READ_TOKEN,
-});

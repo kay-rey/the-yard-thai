@@ -11,44 +11,36 @@ import {
 	CollapsibleContent,
 	CollapsibleTrigger,
 } from "@/components/ui/collapsible";
-import { getStoreStatus } from "@/lib/store-hours";
+import StoreStatusBadge from "@/components/store-status-badge";
+import {
+	PHONE_DISPLAY,
+	PHONE_HREF,
+	TOAST_ORDER_URL,
+} from "@/lib/restaurant-info";
+
+const NAV_LINKS = [
+	{ href: "/", label: "Home" },
+	{ href: "/menu", label: "Menu" },
+	{ href: "/catering", label: "Catering" },
+] as const;
 
 export default function Navbar() {
 	const [isOpen, setIsOpen] = useState(false);
-	const [storeStatus, setStoreStatus] = useState({
-		status: "loading",
-		isOpen: false,
-		text: "Loading...",
-		circleColor: "bg-gray-500",
-		textColor: "text-gray-600",
-		textColorFooter: "text-gray-400",
-	});
 	const pathname = usePathname();
-
-	// Ref for the menu container
 	const menuRef = useRef<HTMLDivElement>(null);
 
-	// Memoized handler for click outside detection
 	const handleClickOutside = useCallback((event: MouseEvent | TouchEvent) => {
 		if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
 			setIsOpen(false);
 		}
 	}, []);
 
-	// Update store status on client side to avoid hydration mismatch
-	useEffect(() => {
-		setStoreStatus(getStoreStatus());
-	}, []);
-
-	// Handle click outside to close mobile menu
 	useEffect(() => {
 		if (!isOpen) return;
 
-		// Add event listeners for both mouse and touch events
 		document.addEventListener("mousedown", handleClickOutside);
 		document.addEventListener("touchstart", handleClickOutside);
 
-		// Cleanup function to remove event listeners
 		return () => {
 			document.removeEventListener("mousedown", handleClickOutside);
 			document.removeEventListener("touchstart", handleClickOutside);
@@ -56,11 +48,6 @@ export default function Navbar() {
 	}, [isOpen, handleClickOutside]);
 
 	const handleLinkClick = () => {
-		setIsOpen(false);
-	};
-
-	const handleCallClick = () => {
-		window.location.href = "tel:+18185327272";
 		setIsOpen(false);
 	};
 
@@ -74,7 +61,7 @@ export default function Navbar() {
 			{/* Main navbar content */}
 			<div className="flex h-16 items-center justify-between px-4 md:px-6">
 				{/* Logo and Status */}
-				<div className="flex items-center space-x-0 md:space-x-4">
+				<div className="flex items-center space-x-2 md:space-x-4">
 					<Link
 						href="/"
 						className="flex items-center space-x-3"
@@ -85,110 +72,89 @@ export default function Navbar() {
 							alt="The Yard Thai Logo"
 							width={120}
 							height={40}
-							className="h-15 w-auto"
+							className="h-14 w-auto"
 							priority
 						/>
 					</Link>
 
-					{/* Store Status Indicator */}
-					<div className="flex items-center">
-						<span
-							className={`text-xs md:text-sm font-medium ${storeStatus.textColor}`}
-						>
-							{storeStatus.text}
-						</span>
-					</div>
+					<StoreStatusBadge variant="light" />
 				</div>
 
 				{/* Desktop Navigation */}
-				<nav className="hidden md:flex items-center space-x-6">
-					<Button
-						variant="link"
-						asChild
-						className={`text-lg font-bold ${
-							pathname === "/"
-								? "text-primary underline"
-								: "text-foreground hover:text-primary"
-						}`}
-					>
-						<Link href="/">Home</Link>
-					</Button>
-					<Button
-						variant="link"
-						asChild
-						className={`text-lg font-bold ${
-							pathname === "/menu"
-								? "text-primary underline"
-								: "text-foreground hover:text-primary"
-						}`}
-					>
-						<Link href="/menu">Menu</Link>
-					</Button>
-					<Button
-						variant="link"
-						asChild
-						className={`text-lg font-bold ${
-							pathname === "/catering"
-								? "text-primary underline"
-								: "text-foreground hover:text-primary"
-						}`}
-					>
-						<Link href="/catering">Catering</Link>
-					</Button>
+				<nav
+					aria-label="Primary navigation"
+					className="hidden md:flex items-center space-x-6"
+				>
+					{NAV_LINKS.map((link) => {
+						const isActive = pathname === link.href;
+						return (
+							<Button
+								key={link.href}
+								variant="link"
+								asChild
+								className={`text-lg font-bold ${
+									isActive
+										? "text-accent underline"
+										: "text-foreground hover:text-accent"
+								}`}
+							>
+								<Link
+									href={link.href}
+									aria-current={isActive ? "page" : undefined}
+								>
+									{link.label}
+								</Link>
+							</Button>
+						);
+					})}
 					<Button
 						variant="outline"
-						onClick={handleCallClick}
-						className="text-lg font-bold flex items-center space-x-2 cursor-pointer"
+						asChild
+						className="text-base font-bold flex items-center space-x-2"
 					>
-						<Phone className="h-4 w-4" />
-						<span>Call (818) 532-7272</span>
+						<a href={PHONE_HREF}>
+							<Phone className="h-4 w-4" />
+							<span>Call {PHONE_DISPLAY}</span>
+						</a>
 					</Button>
 					<Button
 						variant="default"
 						asChild
-						className="text-lg font-bold"
-						id="desktop-order-btn"
+						className="text-lg font-bold animate-subtle-shake"
 					>
-						<Link
-							href="https://www.toasttab.com/local/order/the-yard-thai-cuisine-5889-kanan-rd"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
+						<a href={TOAST_ORDER_URL} target="_blank" rel="noopener noreferrer">
 							Order Online
-						</Link>
+						</a>
 					</Button>
 				</nav>
 
 				{/* Mobile buttons */}
-				<div className="flex items-center space-x-2 md:hidden ">
+				<div className="flex items-center space-x-2 md:hidden">
 					<Button
 						variant="outline"
-						onClick={handleCallClick}
-						className="text-sm font-bold flex items-center space-x-1 cursor-pointer"
+						asChild
+						className="text-sm font-bold flex items-center space-x-1"
 					>
-						<Phone className="h-4 w-4" />
-						<span>Call</span>
+						<a href={PHONE_HREF} aria-label={`Call ${PHONE_DISPLAY}`}>
+							<Phone className="h-4 w-4" />
+							<span>Call</span>
+						</a>
 					</Button>
 					<Button
 						variant="default"
 						asChild
-						className="text-lg font-bold"
-						id="mobile-order-btn"
+						className="text-sm sm:text-base font-bold animate-subtle-shake"
 					>
-						<Link
-							href="https://www.toasttab.com/local/order/the-yard-thai-cuisine-5889-kanan-rd"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
+						<a href={TOAST_ORDER_URL} target="_blank" rel="noopener noreferrer">
 							Order Online
-						</Link>
+						</a>
 					</Button>
 					<CollapsibleTrigger asChild>
 						<Button
 							variant="ghost"
 							size="lg"
 							aria-label="Toggle menu"
-							className="h-12 w-12 hover:bg-primary"
+							className="h-11 w-11 hover:bg-primary/20"
 						>
 							<Menu className="h-6 w-6" />
 						</Button>
@@ -198,50 +164,43 @@ export default function Navbar() {
 
 			{/* Mobile Navigation Content */}
 			<CollapsibleContent className="md:hidden absolute top-full left-0 right-0 bg-background border-b shadow-lg">
-				<div className="px-4 py-4 space-y-2">
-					<Button
-						variant="link"
-						asChild
-						className={`w-full justify-start text-lg font-bold ${
-							pathname === "/"
-								? "text-primary underline"
-								: "text-foreground hover:text-primary"
-						}`}
-						onClick={handleLinkClick}
-					>
-						<Link href="/">Home</Link>
-					</Button>
-					<Button
-						variant="link"
-						asChild
-						className={`w-full justify-start text-lg font-bold ${
-							pathname === "/menu"
-								? "text-primary underline"
-								: "text-foreground hover:text-primary"
-						}`}
-						onClick={handleLinkClick}
-					>
-						<Link href="/menu">Menu</Link>
-					</Button>
-					<Button
-						variant="link"
-						asChild
-						className={`w-full justify-start text-lg font-bold ${
-							pathname === "/catering"
-								? "text-primary underline"
-								: "text-foreground hover:text-primary"
-						}`}
-						onClick={handleLinkClick}
-					>
-						<Link href="/catering">Catering</Link>
-					</Button>
+				<nav
+					aria-label="Mobile navigation"
+					className="px-4 py-4 space-y-2"
+				>
+					{NAV_LINKS.map((link) => {
+						const isActive = pathname === link.href;
+						return (
+							<Button
+								key={link.href}
+								variant="link"
+								asChild
+								className={`w-full justify-start text-lg font-bold ${
+									isActive
+										? "text-accent underline"
+										: "text-foreground hover:text-accent"
+								}`}
+								onClick={handleLinkClick}
+							>
+								<Link
+									href={link.href}
+									aria-current={isActive ? "page" : undefined}
+								>
+									{link.label}
+								</Link>
+							</Button>
+						);
+					})}
 					<Button
 						variant="outline"
-						onClick={handleCallClick}
-						className="w-full justify-start text-lg font-bold flex items-center space-x-2 cursor-pointer"
+						asChild
+						className="w-full justify-start text-lg font-bold flex items-center space-x-2"
+						onClick={handleLinkClick}
 					>
-						<Phone className="h-4 w-4" />
-						<span>Call (818) 532-7272</span>
+						<a href={PHONE_HREF}>
+							<Phone className="h-4 w-4" />
+							<span>Call {PHONE_DISPLAY}</span>
+						</a>
 					</Button>
 					<Button
 						variant="default"
@@ -249,15 +208,11 @@ export default function Navbar() {
 						className="w-full justify-start text-lg font-bold"
 						onClick={handleLinkClick}
 					>
-						<Link
-							href="https://www.toasttab.com/local/order/the-yard-thai-cuisine-5889-kanan-rd"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
+						<a href={TOAST_ORDER_URL} target="_blank" rel="noopener noreferrer">
 							Order Online
-						</Link>
+						</a>
 					</Button>
-				</div>
+				</nav>
 			</CollapsibleContent>
 		</Collapsible>
 	);

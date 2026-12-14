@@ -6,9 +6,10 @@
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
+	--color-charcoal: var(--charcoal);
+	--color-warm-amber: var(--warm-amber);
 	--font-sans: var(--font-nunito-sans);
 	--font-serif: var(--font-coolvetica);
-	--font-mono: var(--font-lora);
 	--font-parisienne: var(--font-parisienne);
 	--color-sidebar-ring: var(--sidebar-ring);
 	--color-sidebar-border: var(--sidebar-border);
@@ -48,12 +49,12 @@
 :root {
 	--radius: 0.625rem;
 
-	/* Thai-inspired color palette - Vibrant Yellow/Gold Earth Tones */
-	--golden-yellow: #f1a244; /* Primary - Bright golden turmeric, Thai curry */
-	--warm-amber: #f39c12; /* Secondary - Vibrant saffron, golden spices */
-	--terracotta: #e67e22; /* Accent - Warm golden earth, clay pottery */
+	/* Thai-inspired color palette with WCAG AA+ contrast */
+	--golden-yellow: #f1a244; /* Primary - Golden turmeric, Thai curry */
+	--warm-amber: #d97706; /* Secondary - Rich saffron */
+	--terracotta: #b45309; /* Accent - Deep warm earth / clay pottery */
 	--light-cream: #fff8eb; /* Neutral - Warm off-white */
-	--charcoal: #a1652d; /* Text - Rich golden brown, dark earth */
+	--charcoal: #4a2c11; /* Text - Deep espresso brown */
 
 	/* Semantic color mappings */
 	--background: var(--light-cream);
@@ -63,17 +64,17 @@
 	--popover: var(--light-cream);
 	--popover-foreground: var(--charcoal);
 	--primary: var(--golden-yellow);
-	--primary-foreground: var(--light-cream);
+	--primary-foreground: #2c1808;
 	--secondary: var(--warm-amber);
-	--secondary-foreground: var(--charcoal);
-	--muted: #f5f5f5;
-	--muted-foreground: #4a5568;
+	--secondary-foreground: #ffffff;
+	--muted: #f5efe6;
+	--muted-foreground: #5c4033;
 	--accent: var(--terracotta);
 	--accent-foreground: var(--light-cream);
 	--destructive: #dc2626;
-	--border: #e5e7eb;
-	--input: #e5e7eb;
-	--ring: var(--golden-yellow);
+	--border: #e5ddd0;
+	--input: #dfd5c5;
+	--ring: var(--terracotta);
 	--chart-1: var(--golden-yellow);
 	--chart-2: var(--warm-amber);
 	--chart-3: var(--terracotta);
@@ -82,15 +83,14 @@
 	--sidebar: var(--light-cream);
 	--sidebar-foreground: var(--charcoal);
 	--sidebar-primary: var(--golden-yellow);
-	--sidebar-primary-foreground: var(--light-cream);
+	--sidebar-primary-foreground: #2c1808;
 	--sidebar-accent: var(--warm-amber);
-	--sidebar-accent-foreground: var(--charcoal);
-	--sidebar-border: #e5e7eb;
-	--sidebar-ring: var(--golden-yellow);
+	--sidebar-accent-foreground: #ffffff;
+	--sidebar-border: #e5ddd0;
+	--sidebar-ring: var(--terracotta);
 }
 
 .dark {
-	/* Dark mode with Thai-inspired adjustments */
 	--background: #1a1a1a;
 	--foreground: var(--light-cream);
 	--card: #2a2a2a;
@@ -98,11 +98,11 @@
 	--popover: #2a2a2a;
 	--popover-foreground: var(--light-cream);
 	--primary: var(--golden-yellow);
-	--primary-foreground: var(--light-cream);
+	--primary-foreground: #2c1808;
 	--secondary: var(--warm-amber);
-	--secondary-foreground: var(--charcoal);
+	--secondary-foreground: #ffffff;
 	--muted: #3a3a3a;
-	--muted-foreground: #9ca3af;
+	--muted-foreground: #d1d5db;
 	--accent: var(--terracotta);
 	--accent-foreground: var(--light-cream);
 	--destructive: #ef4444;
@@ -117,9 +117,9 @@
 	--sidebar: #2a2a2a;
 	--sidebar-foreground: var(--light-cream);
 	--sidebar-primary: var(--golden-yellow);
-	--sidebar-primary-foreground: var(--light-cream);
+	--sidebar-primary-foreground: #2c1808;
 	--sidebar-accent: var(--warm-amber);
-	--sidebar-accent-foreground: var(--charcoal);
+	--sidebar-accent-foreground: #ffffff;
 	--sidebar-border: #404040;
 	--sidebar-ring: var(--golden-yellow);
 }
@@ -188,91 +188,31 @@
 	animation: float 3s ease-in-out infinite;
 }
 
-/* Enhanced pulse animation for decorative elements */
-@keyframes enhanced-pulse {
-	0%,
-	100% {
-		opacity: 0.1;
-		transform: scale(1);
-	}
-	50% {
-		opacity: 0.3;
-		transform: scale(1.05);
-	}
-}
-
-.animate-enhanced-pulse {
-	animation: enhanced-pulse 2s ease-in-out infinite;
-}
-
-/* Scroll-triggered animations for homepage sections */
-@keyframes slide-in-left {
-	from {
-		opacity: 0;
-		transform: translateX(-50px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes slide-in-right {
-	from {
-		opacity: 0;
-		transform: translateX(50px);
-	}
-	to {
-		opacity: 1;
-		transform: translateX(0);
-	}
-}
-
-@keyframes slide-in-up {
-	from {
-		opacity: 0;
-		transform: translateY(50px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
-}
-
-@keyframes scale-in {
-	from {
-		opacity: 0;
-		transform: scale(0.9);
-	}
-	to {
-		opacity: 1;
-		transform: scale(1);
-	}
-}
-
-/* Scroll-triggered animation classes */
+/* Scroll-triggered animations (progressively enhanced only when JS sets scroll-anim-ready) */
 .scroll-animate {
+	transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+html.scroll-anim-ready .scroll-animate:not(.in-view) {
 	opacity: 0;
-	transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
-.scroll-animate.slide-in-left {
-	transform: translateX(-50px);
+html.scroll-anim-ready .scroll-animate.slide-in-left:not(.in-view) {
+	transform: translateX(-40px);
 }
 
-.scroll-animate.slide-in-right {
-	transform: translateX(50px);
+html.scroll-anim-ready .scroll-animate.slide-in-right:not(.in-view) {
+	transform: translateX(40px);
 }
 
-.scroll-animate.slide-in-up {
-	transform: translateY(50px);
+html.scroll-anim-ready .scroll-animate.slide-in-up:not(.in-view) {
+	transform: translateY(40px);
 }
 
-.scroll-animate.scale-in {
-	transform: scale(0.9);
+html.scroll-anim-ready .scroll-animate.scale-in:not(.in-view) {
+	transform: scale(0.94);
 }
 
-/* Animation triggers when element is in viewport */
 .scroll-animate.in-view {
 	opacity: 1;
 	transform: translateX(0) translateY(0) scale(1);
@@ -293,18 +233,6 @@
 
 .scroll-animate.delay-400 {
 	transition-delay: 0.4s;
-}
-
-.scroll-animate.delay-500 {
-	transition-delay: 0.5s;
-}
-
-.scroll-animate.delay-600 {
-	transition-delay: 0.6s;
-}
-
-.scroll-animate.delay-700 {
-	transition-delay: 0.7s;
 }
 
 /* Wiggle animation for hero arrow */
@@ -348,4 +276,26 @@
 
 .animate-subtle-shake {
 	animation: subtle-shake 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.animate-fade-in,
+	.animate-fade-in-up {
+		opacity: 1;
+		transform: none;
+		animation: none;
+	}
+
+	.animate-float,
+	.animate-wiggle,
+	.animate-subtle-shake {
+		animation: none;
+	}
+
+	.scroll-animate,
+	html.scroll-anim-ready .scroll-animate:not(.in-view) {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
 }

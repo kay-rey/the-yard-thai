@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Autoplay from "embla-carousel-autoplay";
 import {
@@ -10,7 +11,6 @@ import {
 	CarouselPrevious,
 } from "@/components/ui/carousel";
 
-// Curated selection of the best catering images for the main page carousel
 const cateringCarouselImages = [
 	{
 		src: "/images/catering/catering-spread.JPG",
@@ -39,6 +39,14 @@ const cateringCarouselImages = [
 ];
 
 export default function CateringCarousel() {
+	const autoplayPlugin = useRef(
+		Autoplay({
+			delay: 3000,
+			stopOnInteraction: false,
+			stopOnMouseEnter: true,
+		})
+	);
+
 	return (
 		<div className="relative w-full">
 			<Carousel
@@ -47,17 +55,11 @@ export default function CateringCarousel() {
 					align: "start",
 					loop: true,
 				}}
-				plugins={[
-					Autoplay({
-						delay: 3000,
-						stopOnInteraction: false,
-						stopOnMouseEnter: true,
-					}),
-				]}
+				plugins={[autoplayPlugin.current]}
 			>
 				<CarouselContent>
-					{cateringCarouselImages.map((image, index) => (
-						<CarouselItem key={index}>
+					{cateringCarouselImages.map((image) => (
+						<CarouselItem key={image.src}>
 							<div className="relative h-80 w-full overflow-hidden rounded-lg lg:h-96">
 								<Image
 									src={image.src}
@@ -65,7 +67,6 @@ export default function CateringCarousel() {
 									fill
 									className="object-cover object-center"
 									sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-									priority={index === 0}
 								/>
 							</div>
 						</CarouselItem>

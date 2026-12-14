@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
 			"Authentic Thai Food in Agoura Hills - Women-owned restaurant serving fresh Thai cuisine with traditional recipes",
 		start_url: "/",
 		display: "standalone",
-		background_color: "#FEFBF6",
-		theme_color: "#F4D03F",
+		background_color: "#fff8eb",
+		theme_color: "#f1a244",
 		icons: [
 			{
 				src: "/icon-192.png",
