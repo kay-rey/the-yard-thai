@@ -4,7 +4,7 @@ import { ADDRESS, GOOGLE_MAPS_URL } from "@/lib/restaurant-info";
 export default function TopAddressBar() {
 	return (
 		<div className="bg-foreground text-background border-b border-background/15">
-			<div className="container mx-auto px-4 py-1.5 flex items-center justify-center text-xs sm:text-sm">
+			<div className="container mx-auto px-4 h-8 flex items-center justify-center text-xs sm:text-sm">
 				<a
 					href={GOOGLE_MAPS_URL}
 					target="_blank"

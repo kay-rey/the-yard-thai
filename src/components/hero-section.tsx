@@ -12,7 +12,7 @@ import { TOAST_ORDER_URL } from "@/lib/restaurant-info";
 
 export default function HeroSection() {
 	return (
-		<section className="relative h-[calc(100dvh-4rem)] min-h-[540px] w-full overflow-hidden">
+		<section className="relative h-[calc(100dvh-6rem)] min-h-[540px] w-full overflow-hidden">
 			<HeroParallaxBackground />
 
 			{/* Content */}
