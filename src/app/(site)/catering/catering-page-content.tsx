@@ -12,8 +12,19 @@ import {
 	Sparkles,
 } from "lucide-react";
 import CateringGallery from "@/components/catering-gallery";
-import CateringInquiryForm from "@/components/catering-inquiry-form";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/restaurant-info";
+import StoreStatusBadge from "@/components/store-status-badge";
+import {
+	HOURS_DISPLAY,
+	PHONE_DISPLAY,
+	PHONE_HREF,
+} from "@/lib/restaurant-info";
+
+const CALL_CHECKLIST = [
+	"Event date & pickup or delivery time",
+	"Approximate guest count",
+	"Preferred dishes or tray sizes",
+	"Vegetarian, vegan, or spice-level requests",
+] as const;
 
 export default function CateringPageContent() {
 	return (
@@ -268,31 +279,76 @@ export default function CateringPageContent() {
 			{/* Gallery Section */}
 			<CateringGallery />
 
-			{/* Call to Action & Inquiry Planner */}
+			{/* Phone-First Call to Action */}
 			<section className="py-16 px-4 md:px-6 lg:px-8 bg-gradient-to-b from-background to-primary/10">
-				<div className="mx-auto max-w-4xl text-center space-y-10">
-					<div>
-						<h2 className="text-center mb-4 text-3xl text-accent sm:text-4xl lg:text-5xl">
-							Ready to Plan Your Event?
-						</h2>
-						<p className="text-lg text-muted-foreground text-balance mb-6">
-							Call us directly or prepare your event summary below for a fast
-							custom quote.
-						</p>
-						<Button
-							variant="default"
-							asChild
-							size="lg"
-							className="text-lg font-bold px-8 py-3"
-						>
-							<a href={PHONE_HREF}>
-								<Phone className="h-5 w-5" />
-								<span>Call {PHONE_DISPLAY}</span>
-							</a>
-						</Button>
-					</div>
+				<div className="mx-auto max-w-4xl">
+					<Card className="bg-white border-border shadow-sm">
+						<CardContent className="p-6 sm:p-10 space-y-8">
+							<div className="text-center space-y-3">
+								<h2 className="text-3xl text-accent sm:text-4xl lg:text-5xl">
+									Call to Plan Your Event
+								</h2>
+								<p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-balance">
+									Speak directly with our team to customize trays, spice levels,
+									and pickup or setup details for your gathering.
+								</p>
+								<div className="pt-2 flex flex-col items-center gap-3">
+									<Button
+										variant="default"
+										asChild
+										size="lg"
+										className="text-lg font-bold px-8 py-6 rounded-full shadow-md hover:shadow-lg transition-all"
+									>
+										<a href={PHONE_HREF}>
+											<Phone className="h-5 w-5" />
+											<span>Call {PHONE_DISPLAY}</span>
+										</a>
+									</Button>
+									<StoreStatusBadge variant="light" />
+								</div>
+							</div>
 
-					<CateringInquiryForm />
+							<div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-border/70">
+								<div className="space-y-3">
+									<h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
+										<CheckCircle className="h-5 w-5 text-accent shrink-0" />
+										<span>Helpful Details to Have Ready</span>
+									</h3>
+									<ul className="space-y-2 text-sm text-muted-foreground">
+										{CALL_CHECKLIST.map((item) => (
+											<li key={item} className="flex items-start gap-2">
+												<span
+													aria-hidden="true"
+													className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent shrink-0"
+												/>
+												<span>{item}</span>
+											</li>
+										))}
+									</ul>
+								</div>
+
+								<div className="space-y-3">
+									<h3 className="text-lg font-semibold text-foreground flex items-center gap-2">
+										<Clock className="h-5 w-5 text-accent shrink-0" />
+										<span>Restaurant Hours</span>
+									</h3>
+									<dl className="space-y-1.5 text-sm">
+										{HOURS_DISPLAY.map((row) => (
+											<div
+												key={row.days}
+												className="flex flex-col sm:flex-row sm:justify-between gap-0.5"
+											>
+												<dt className="font-semibold text-foreground">
+													{row.days}
+												</dt>
+												<dd className="text-muted-foreground">{row.hours}</dd>
+											</div>
+										))}
+									</dl>
+								</div>
+							</div>
+						</CardContent>
+					</Card>
 				</div>
 			</section>
 		</div>

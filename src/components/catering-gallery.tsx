@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import {
-	Dialog,
-	DialogContent,
-	DialogDescription,
-	DialogTitle,
-} from "@/components/ui/dialog";
+import Lightbox from "yet-another-react-lightbox";
+import Captions from "yet-another-react-lightbox/plugins/captions";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
+import "yet-another-react-lightbox/styles.css";
+import "yet-another-react-lightbox/plugins/captions.css";
 
 interface CateringImage {
 	src: string;
@@ -78,10 +77,15 @@ const cateringImages: CateringImage[] = [
 	},
 ];
 
+const lightboxSlides = cateringImages.map((img) => ({
+	src: img.src,
+	alt: img.alt,
+	title: img.title,
+	description: img.alt,
+}));
+
 export default function CateringGallery() {
-	const [selectedImage, setSelectedImage] = useState<CateringImage | null>(
-		null
-	);
+	const [lightboxIndex, setLightboxIndex] = useState(-1);
 
 	return (
 		<div className="py-8 px-4 md:px-6 lg:px-8">
@@ -99,12 +103,12 @@ export default function CateringGallery() {
 
 				{/* Image Grid */}
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-					{cateringImages.map((image) => (
+					{cateringImages.map((image, index) => (
 						<button
 							key={image.src}
 							type="button"
-							onClick={() => setSelectedImage(image)}
-							aria-label={`View ${image.title}`}
+							onClick={() => setLightboxIndex(index)}
+							aria-label={`View ${image.title} in gallery`}
 							className="group cursor-pointer text-left w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
 						>
 							<div className="relative h-64 w-full overflow-hidden rounded-lg">
@@ -125,44 +129,14 @@ export default function CateringGallery() {
 				</div>
 			</div>
 
-			{/* Controlled Lightbox Dialog */}
-			<Dialog
-				open={!!selectedImage}
-				onOpenChange={(open) => {
-					if (!open) setSelectedImage(null);
-				}}
-			>
-				<DialogContent className="max-w-4xl p-0 overflow-hidden">
-					{selectedImage && (
-						<>
-							<DialogTitle className="sr-only">
-								{selectedImage.title}
-							</DialogTitle>
-							<DialogDescription className="sr-only">
-								{selectedImage.alt}
-							</DialogDescription>
-							<div className="relative">
-								<Image
-									src={selectedImage.src}
-									alt={selectedImage.alt}
-									width={1200}
-									height={800}
-									className="w-full h-auto max-h-[85vh] object-contain bg-black"
-									sizes="(max-width: 1024px) 100vw, 80vw"
-								/>
-								<div className="bg-black/80 p-5">
-									<h3 className="text-xl sm:text-2xl font-bold text-white mb-1">
-										{selectedImage.title}
-									</h3>
-									<p className="text-sm sm:text-base text-white/90">
-										{selectedImage.alt}
-									</p>
-								</div>
-							</div>
-						</>
-					)}
-				</DialogContent>
-			</Dialog>
+			<Lightbox
+				open={lightboxIndex >= 0}
+				index={lightboxIndex}
+				close={() => setLightboxIndex(-1)}
+				slides={lightboxSlides}
+				plugins={[Captions, Zoom]}
+				captions={{ descriptionTextAlign: "center" }}
+			/>
 		</div>
 	);
 }

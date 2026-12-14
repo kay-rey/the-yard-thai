@@ -24,7 +24,7 @@ A modern, responsive website for **The Yard Thai Cuisine** in Agoura Hills, CA. 
 - **Responsive Design**: Mobile-first layout across Home, Menu, and Catering pages
 - **Real-time Store Status**: Live Pacific-time Open / Closing Soon / Closed indicator shared across Navbar, Location Section, and Footer
 - **Interactive Menu**: Powered by Sanity CMS (`sanityFetch` + `SanityLive`) with category filtering, dish search, dietary badges (Popular, Spicy, Vegetarian, Gluten-Free), and detail modals
-- **Catering & Events**: Gallery lightbox, tray sizing info, and an interactive inquiry summary planner
+- **Catering & Events**: Interactive lightbox photo gallery (`yet-another-react-lightbox`), tray sizing info, and direct phone booking CTA
 - **Local SEO**: Canonical URLs, Open Graph/Twitter metadata, `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, and Restaurant + Breadcrumb JSON-LD structured data
 
 ## Color Palette
